@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+      # end to end on the bundled clip: must keep finding the pad on most frames
+      - run: |
+          landing-pad-pose --video samples/approach.mp4 | tee run.txt
+          python -c "n, m = map(int, open('run.txt').read().split()[0].split('/')); assert n >= 280, n"
