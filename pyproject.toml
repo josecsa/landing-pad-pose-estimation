@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "landing-pad-pose"
+version = "0.1.0"
+description = "Camera pose estimation from a coloured landing-pad pattern: HSV segmentation, RANSAC and PnP."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "José Sá" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.23",
+    "opencv-python-headless>=4.6",
+    "scikit-learn>=1.2",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+landing-pad-pose = "landing_pad_pose.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]

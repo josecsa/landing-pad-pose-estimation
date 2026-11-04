@@ -1,0 +1,7 @@
+# Intrinsics of the camera used for the recorded flights (1920x1080), from the
+# original MATLAB calibration. Distortion was not estimated; zeros are used.
+camera_matrix:
+  - [752.706126953504, -1.12373863574671, 674.418645666791]
+  - [0.0, 749.953384481216, 511.029789887563]
+  - [0.0, 0.0, 1.0]
+dist_coeffs: [0.0, 0.0, 0.0, 0.0, 0.0]
